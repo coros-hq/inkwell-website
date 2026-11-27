@@ -3,7 +3,7 @@
  * (https://github.com/coros-hq/inkwell/releases). Asset names include the
  * version, so there's no version-free "latest" URL for them.
  */
-export const version = "2.3.0";
+export const version = "2.3.5";
 export const repo = "https://github.com/coros-hq/inkwell";
 export const releasesUrl = `${repo}/releases`;
 export const releaseUrl = `${repo}/releases/tag/v${version}`;
@@ -41,7 +41,7 @@ export const platforms: Platform[] = [
     name: "macOS",
     note: "Universal: Apple silicon & Intel",
     icon: "mac",
-    primary: dl(".dmg", `inkwell_${version}_universal.dmg`, "17.0 MB"),
+    primary: dl(".dmg", `inkwell_${version}_universal.dmg`, "18.8 MB"),
     others: [],
   },
   {
@@ -49,18 +49,18 @@ export const platforms: Platform[] = [
     name: "Windows",
     note: "64-bit (x64)",
     icon: "windows",
-    primary: dl(".exe installer", `inkwell_${version}_x64-setup.exe`, "6.4 MB"),
-    others: [dl(".msi", `inkwell_${version}_x64_en-US.msi`, "8.3 MB")],
+    primary: dl(".exe installer", `inkwell_${version}_x64-setup.exe`, "7.3 MB"),
+    others: [dl(".msi", `inkwell_${version}_x64_en-US.msi`, "9.2 MB")],
   },
   {
     id: "linux",
     name: "Linux",
     note: "x86_64",
     icon: "linux",
-    primary: dl(".AppImage", `inkwell_${version}_amd64.AppImage`, "87.8 MB"),
+    primary: dl(".AppImage", `inkwell_${version}_amd64.AppImage`, "88.7 MB"),
     others: [
-      dl(".deb", `inkwell_${version}_amd64.deb`, "10.1 MB"),
-      dl(".rpm", `inkwell-${version}-1.x86_64.rpm`, "10.1 MB"),
+      dl(".deb", `inkwell_${version}_amd64.deb`, "11.0 MB"),
+      dl(".rpm", `inkwell-${version}-1.x86_64.rpm`, "11.0 MB"),
     ],
   },
 ];

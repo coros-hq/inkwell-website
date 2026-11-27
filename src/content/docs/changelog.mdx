@@ -6,7 +6,40 @@ order: 24
 related: [getting-started, settings, linking-notes]
 ---
 
-## 2.3.0
+## 2.3.5
+
+### Added
+
+- **Canvas minimap.** A small overview of the whole drawing sits in the bottom-right corner, with a box showing what's on screen. Click or drag in it to jump around. Toggle it with <Kbd keys="shift+m" /> or from the toolbar's **More** menu. See [Canvas](/docs/canvas/#minimap).
+- **Frames.** Press <kbd class="kbd">F</kbd> and drag to draw a titled frame. Everything inside it moves with it, and dropping a shape in or dragging it out adds or removes it. Double-click a frame to rename it. See [Canvas](/docs/canvas/#frames).
+- **Text alignment on the canvas.** Align text left, centre or right, both standalone text and text inside shapes. Standalone text can now span several lines: press <Kbd keys="shift+enter" /> for a new line. See [Canvas](/docs/canvas/#style-your-shapes).
+- **Diagram shapes in the element panel.** Building blocks such as databases, queues, decisions and clouds now come in as proper outlines (cylinder, diamond, cloud…) with small icons, and the panel's previews match what you get.
+- **Search in the canvas shortcuts panel.** Type to filter shortcuts by name, key or section.
+
+### Improved
+
+- **A tidier canvas toolbar.** Colour, stroke width and fill now live behind a single style button. Zoom is one menu with zoom in, zoom out, **Fit all** and **Reset 100%**. Sketchy style, the grid, the minimap, the drawings list and export moved into a **More** menu.
+- **Diagram notes use the full markdown editor.** The notes panel now uses the same live editor as your notes: formatting renders as you type, and tables, math and mermaid render in place. Lists continue on <Kbd keys="enter" />, and <Kbd keys="mod+b" />, <Kbd keys="mod+i" /> and `/` commands work. The panel is narrower, and you can drag its edge to resize it. See [Canvas](/docs/canvas/#add-notes-to-a-diagram).
+- The canvas shortcuts panel shows each key as its own keycap and has a new **Text** section.
+
+### Fixed
+
+- After you typed text into a selected shape, the text options (font, size, alignment) didn't appear until you selected the shape again.
+
+## 2.3.3
+
+### Added
+
+- **Paste Mermaid onto the canvas.** Paste Mermaid code, either bare or in a ` ```mermaid ` block, or add a `.mmd` file, and it becomes editable shapes. Flowcharts and ER diagrams come in as boxes joined by attached arrows. Class, state, sequence and C4 diagrams are traced from Mermaid's drawing, and charts come in as a picture. See [Canvas](/docs/canvas/#paste-mermaid).
+- **Attached arrows.** Hover a shape to show connection dots, drag from one to another shape, and the arrow stays attached when either shape moves. Double-click an arrow to label it. ER crow's-foot ends are kept in PNG and SVG exports. See [Canvas](/docs/canvas/#connect-shapes-with-arrows).
+- **Drawings as tabs.** The drawings list can sit as tabs along the top of the canvas (the new default) or as a sidebar.
+
+### Fixed
+
+- **Windows:** Settings no longer opens as a blank window that can't be closed.
+- Menus such as a board column's **…** menu are no longer hidden behind neighbouring columns.
+
+## 2.3.2
 
 ### Added
 

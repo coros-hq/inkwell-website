@@ -40,6 +40,7 @@ Pick a tool from the toolbar, or press its key:
 | Arrow | <kbd class="kbd">A</kbd> | Draw arrows to connect shapes. |
 | Text | <kbd class="kbd">T</kbd> | Add text anywhere. |
 | Sticky note | <kbd class="kbd">S</kbd> | Drop a sticky note. |
+| Frame | <kbd class="kbd">F</kbd> | Draw a titled frame that moves its contents as one block. |
 
 Press <Kbd keys="esc" /> to go back to the Select tool.
 
@@ -53,15 +54,15 @@ The default font on the canvas is the hand-written one, including for sticky not
 
 The toolbar controls apply to the shape you're drawing, or to the shape you have selected.
 
-- **Colour.** A 12-colour palette sits in the toolbar.
-- **Fill.** Click **fill** to add or remove a tinted fill. It works on rectangles and ellipses.
-- **Stroke width.** Choose thin (1.5 px), medium (3 px) or thick (6 px).
-- **Corner radius.** For rectangles, a **corner** control rounds the corners. Click **+** or **−** to change it.
-- **Text.** For text, pick a **size** (12, 16, 24 or 36), a font (**Sans**, **Serif** or **Mono**), and **B** for bold or **I** for italic.
+- **Colour, fill and stroke.** Click the round **style** button in the toolbar (it shows the current colour). It opens a 12-colour palette, three stroke widths (thin 1.5 px, medium 3 px, thick 6 px) and **Fill**, which adds or removes a tinted fill on rectangles and ellipses.
+- **Corner radius.** For rectangles, a **corner** control appears above the toolbar. Click **+** or **−** to round the corners.
+- **Text.** For text, a row above the toolbar has the font (**Hand**, **Sans**, **Serif** or **Mono**), a **size** (12, 16, 24 or 36), **B** for bold, **I** for italic, and **align left**, **centre** or **right**.
 
-To type inside a shape or edit existing text, double-click it. Press <Kbd keys="mod+enter" /> or <Kbd keys="esc" /> to finish.
+To type inside a shape or edit existing text, double-click it. Text inside a shape is centred by default; use the align buttons to change it.
 
-The toolbar also has **Sketchy style**, which gives shapes a hand-drawn look (on by default), and **Show grid** / **Hide grid** for the dotted background.
+Standalone text can span several lines. Press <Kbd keys="shift+enter" /> for a new line and <Kbd keys="enter" /> to finish. Inside a shape, <Kbd keys="enter" /> adds a line and <Kbd keys="mod+enter" /> finishes. <Kbd keys="esc" /> finishes either.
+
+The **More** (**⋯**) button at the end of the toolbar holds the view options: **Sketchy style**, which gives shapes a hand-drawn look (on by default), **Grid** for the dotted background, **Minimap**, **Drawings list**, and **Export SVG / PNG…**.
 
 ## Select, move and arrange
 
@@ -81,9 +82,25 @@ The toolbar also has **Sketchy style**, which gives shapes a hand-drawn look (on
 
 ## Zoom and pan
 
-- Hold <Kbd keys="mod" /> and scroll to zoom, or use the zoom buttons in the toolbar (<Kbd keys="mod+=" /> and <Kbd keys="mod+-" />).
+- Hold <Kbd keys="mod" /> and scroll to zoom. The zoom level in the toolbar (for example **100%**) opens a menu with **Zoom in**, **Zoom out**, **Fit all** and **Reset 100%**.
 - Hold <kbd class="kbd">Space</kbd> and drag to pan.
 - <Kbd keys="shift+1" /> zooms to fit everything, <Kbd keys="shift+2" /> zooms to fit your selection, and <Kbd keys="shift+0" /> resets to 100%.
+
+### Minimap
+
+The minimap in the bottom-right corner shows the whole drawing, with a box marking the part on screen. Click or drag inside it to move there. Hover it and click **×** to hide it, or press <Kbd keys="shift+m" />. Bring it back with <Kbd keys="shift+m" /> or **More → Minimap**. inkwell remembers whether it's shown.
+
+## Connect shapes with arrows
+
+Hover a shape to show connection dots on its sides. Drag from a dot and drop on another shape to attach an arrow to both. Attached arrows follow when either shape moves, resizes or rotates.
+
+Select an arrow to get handles on its ends: drag one to attach it somewhere else or pull it free. Double-click an arrow to give it a label.
+
+## Frames
+
+A frame is a titled box that holds part of a drawing together. Press <kbd class="kbd">F</kbd> and drag around some shapes. Everything entirely inside the frame belongs to it: move the frame and its contents come along. Drop a shape into a frame to add it, or drag it out to remove it.
+
+Double-click a frame, or select it and press <Kbd keys="enter" />, to rename it.
 
 ## Start from a template
 
@@ -104,9 +121,22 @@ Paste an image onto the canvas, or click **Add image or Excalidraw file** in the
 
 You can also bring in Excalidraw work. Copy elements in Excalidraw and paste them onto the canvas, or add a `.excalidraw` file with the same toolbar button. They become canvas shapes. Excalidraw elements the canvas doesn't have, like diamonds, elbow arrows and frames, are approximated with the closest shape.
 
+## Paste Mermaid
+
+Paste Mermaid code onto the canvas, either bare or inside a ` ```mermaid ` block, or add a `.mmd` file with the image button. It becomes shapes you can edit:
+
+- **Flowcharts** become nodes joined by attached arrows, with edge labels and subgraphs as frames.
+- **ER diagrams** become one box per table, joined by arrows with crow's-foot ends.
+- **Class, state, sequence and C4 diagrams** are traced from Mermaid's own drawing.
+- **Charts** such as pie, Gantt and mind maps come in as a picture.
+
+Each node, table and connection is grouped, so it selects and moves as one piece. If the code has an error, the canvas shows Mermaid's message.
+
 ## Add notes to a diagram
 
-Select a shape (or several) and click **Add note** in the toolbar. A notes panel slides in with an **Edit** tab, where you write markdown, and a **Preview** tab. Toggle the panel any time with <Kbd keys="mod+/" />.
+Click the note button in the top-right corner, or press <Kbd keys="mod+/" />, to open notes for the whole drawing. To note a single shape or group, select it and click the **note** button above the toolbar.
+
+Notes open in a panel on the right, using the same live markdown editor as your regular notes: formatting renders as you type, tables, math and mermaid render in place, lists continue on <Kbd keys="enter" />, and <Kbd keys="mod+b" /> and <Kbd keys="mod+i" /> format text. Drag the panel's left edge to make it wider or narrower; double-click the edge to reset it.
 
 For a sticky note, **Expand to note** turns its text into a full note. From then on, the sticky and the note are independent.
 
