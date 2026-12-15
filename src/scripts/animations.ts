@@ -63,13 +63,6 @@ if (motion) {
 		);
 	});
 
-	// Mockup drifts slightly slower than the page.
-	gsap.to('[data-hero="mockup"] img', {
-		yPercent: -6,
-		ease: 'none',
-		scrollTrigger: { trigger: '[data-hero="mockup"]', start: 'top 80%', end: 'bottom top', scrub: true },
-	});
-
 	// Fade-up reveals (scale variant for cards/illustrations).
 	gsap.utils.toArray<HTMLElement>('[data-reveal]').forEach((el) => {
 		const scale = el.dataset.reveal === 'scale';
