@@ -7,7 +7,7 @@ import { navLinks } from '../lib/nav';
 
 <button
 	type="button"
-	class="grid size-10 cursor-pointer place-items-center rounded-full text-inherit transition hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white md:hidden"
+	class="grid size-10 cursor-pointer place-items-center rounded-full text-inherit transition hover:bg-current/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current lg:hidden"
 	aria-label="Open menu"
 	aria-haspopup="dialog"
 	aria-expanded="false"
@@ -98,6 +98,6 @@ import { navLinks } from '../lib/nav';
 			true,
 		);
 		// Leaving the mobile layout while open would strand the overlay.
-		matchMedia('(min-width: 768px)').addEventListener('change', (e) => e.matches && setOpen(false, false));
+		matchMedia('(min-width: 1024px)').addEventListener('change', (e) => e.matches && setOpen(false, false));
 	}
 </script>

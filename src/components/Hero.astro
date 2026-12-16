@@ -22,7 +22,7 @@ import InkwellAppDemo from "./app-demo/InkwellAppDemo.tsx";
 
   <div
     data-nav-bar
-    class="fixed inset-x-[clamp(0.5rem,1.5vw,1rem)] top-[clamp(0.5rem,1.5vw,1rem)] z-40 rounded-t-[clamp(1.25rem,3vw,2rem)] pb-4 pt-6 transition-[background-color,backdrop-filter,padding] duration-300 data-[scrolled]:rounded-2xl data-[scrolled]:bg-white/70 data-[scrolled]:text-neutral-900 data-[scrolled]:py-3 data-[scrolled]:shadow-sm data-[scrolled]:backdrop-blur-md"
+    class="fixed inset-x-[clamp(0.5rem,1.5vw,1rem)] top-[clamp(0.5rem,1.5vw,1rem)] z-40 rounded-t-[clamp(1.25rem,3vw,2rem)] pb-4 pt-6 transition-[background-color,backdrop-filter,padding] duration-300 data-[scrolled]:rounded-2xl data-[scrolled]:bg-background/80 data-[scrolled]:text-foreground data-[scrolled]:ring-1 data-[scrolled]:ring-border data-[scrolled]:py-3 data-[scrolled]:shadow-sm data-[scrolled]:backdrop-blur-md"
   >
   <header
     data-hero="nav"
@@ -37,7 +37,7 @@ import InkwellAppDemo from "./app-demo/InkwellAppDemo.tsx";
       <span class="text-xl font-normal">Inkwell</span>
     </a>
     <div class="flex items-center gap-3">
-      <nav class="mr-4 hidden md:block" aria-label="Main">
+      <nav class="mr-4 hidden lg:block" aria-label="Main">
         <ul class="flex items-center gap-8">
           {navLinks.map((l) => (
             <li>

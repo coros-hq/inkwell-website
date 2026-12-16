@@ -1,0 +1,160 @@
+---
+import { CircleCheck, LoaderCircle, X } from "@lucide/astro";
+
+// A dialog opened by any link to #feedback (including from other pages).
+// Sends to the Google Apps Script in scripts/feedback-sheet.gs.
+const endpoint = import.meta.env.PUBLIC_FEEDBACK_URL;
+// Local development shows the form even before a Sheet is connected, so it can be worked on.
+const showForm = endpoint || import.meta.env.DEV;
+
+const field =
+  "mt-2 w-full rounded-2xl border border-border bg-card px-4 py-3 text-base font-light text-foreground focus-visible:outline-2 focus-visible:outline-accent";
+---
+
+<dialog
+  id="feedback-dialog"
+  aria-labelledby="feedback-title"
+  data-lenis-prevent
+  class="m-auto max-h-[90svh] w-[min(36rem,calc(100%-2rem))] overflow-y-auto rounded-[2rem] border border-border bg-background text-foreground backdrop:bg-black/50"
+>
+  <div class="p-6 md:p-8">
+    <div class="flex items-start justify-between gap-4">
+      <h2 id="feedback-title" class="text-2xl font-semibold">Send us feedback</h2>
+      <button type="button" data-close aria-label="Close" class="grid size-10 shrink-0 cursor-pointer place-items-center rounded-full hover:bg-muted focus-visible:outline-2 focus-visible:outline-accent">
+        <X size={24} aria-hidden="true" />
+      </button>
+    </div>
+    <p data-intro class="mt-1 font-light text-muted-foreground">
+      Tell us what you love, what's broken or what's missing.
+    </p>
+
+    {showForm ? (
+      <>
+      <form data-feedback data-endpoint={endpoint} class="mt-6 space-y-5">
+        <label class="block font-medium text-foreground">
+          Message
+          <textarea name="message" required maxlength="4000" rows="5" class={field} />
+        </label>
+        <label class="block font-medium text-foreground">
+          Email <span class="font-light text-muted-foreground">(optional, if you want a reply)</span>
+          <input name="email" type="email" maxlength="200" autocomplete="email" class={field} />
+        </label>
+        <label class="block font-medium text-foreground">
+          Name <span class="font-light text-muted-foreground">(needed if we may show your message)</span>
+          <input name="name" maxlength="80" autocomplete="name" class={field} />
+        </label>
+        <label class="block font-medium text-foreground">
+          Role <span class="font-light text-muted-foreground">(optional)</span>
+          <input name="role" maxlength="80" placeholder="Writer, student, developer…" class={field} />
+        </label>
+        <label class="flex items-start gap-3 font-light text-foreground">
+          <input name="may_publish" type="checkbox" value="yes" class="mt-1.5 accent-accent" />
+          You may show my message, name and role on this website.
+        </label>
+        {/* Honeypot for bots; hidden from people and screen readers. */}
+        <input name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
+
+        <p class="text-sm font-light text-muted-foreground">
+          We store what you type here, and the time you sent it, in a private Google Sheet. Your email is never shown.
+        </p>
+        <button
+          type="submit"
+          class="group inline-flex items-center gap-2 rounded-full bg-accent px-8 py-3.5 text-lg font-semibold text-accent-foreground transition hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent disabled:opacity-50"
+        >
+          <LoaderCircle size={20} class="hidden animate-spin group-aria-busy:block" aria-hidden="true" />
+          <span data-label>Send feedback</span>
+        </button>
+        <p data-status role="status" class="font-light text-foreground"></p>
+      </form>
+      <div data-success tabindex="-1" hidden class="flex flex-col items-center gap-4 py-12 text-center focus:outline-none">
+        <CircleCheck size={64} class="text-accent" aria-hidden="true" />
+        <p class="text-lg font-light text-foreground">Thank you. Your feedback was sent.</p>
+      </div>
+      </>
+    ) : (
+      <p class="mt-6 font-light text-muted-foreground">
+        The feedback form is unavailable right now. You can{" "}
+        <a class="underline" href="https://github.com/coros-hq/inkwell/issues">open an issue on GitHub</a>.
+      </p>
+    )}
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>("#feedback-dialog")!;
+  const lenis = () => (window as any).__lenis;
+
+  const openFromHash = () => {
+    if (location.hash !== "#feedback" || dialog.open) return;
+    dialog.showModal();
+    document.documentElement.style.overflow = "hidden";
+    lenis()?.stop();
+  };
+  // Swaps the form for the thank-you message, and back.
+  const showSuccess = (sent: boolean) => {
+    const success = dialog.querySelector<HTMLElement>("[data-success]");
+    if (!success) return;
+    dialog.querySelector<HTMLElement>("[data-intro]")!.hidden = sent;
+    dialog.querySelector<HTMLElement>("[data-feedback]")!.hidden = sent;
+    success.hidden = !sent;
+    // The focused button is now hidden, so move focus to the message for screen readers.
+    if (sent) success.focus();
+  };
+  dialog.addEventListener("close", () => {
+    showSuccess(false);
+    document.documentElement.style.overflow = "";
+    lenis()?.start();
+    // Drop the hash so the same link can open the dialog again.
+    if (location.hash === "#feedback") history.replaceState(null, "", location.pathname + location.search);
+  });
+  dialog.querySelector("[data-close]")!.addEventListener("click", () => dialog.close());
+  // Only the backdrop reports the dialog itself as the target; its content fills the box.
+  dialog.addEventListener("click", (e) => e.target === dialog && dialog.close());
+  addEventListener("hashchange", openFromHash);
+  openFromHash();
+
+  const form = document.querySelector<HTMLFormElement>("[data-feedback]");
+
+  // A name is only required once the sender allows publishing.
+  const consent = form?.querySelector<HTMLInputElement>('[name="may_publish"]');
+  const name = form?.querySelector<HTMLInputElement>('[name="name"]');
+  consent?.addEventListener("change", () => (name!.required = consent.checked));
+
+  form?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const button = form.querySelector("button")!;
+    const status = form.querySelector<HTMLElement>("[data-status]")!;
+    const data = new URLSearchParams(new FormData(form) as unknown as Record<string, string>);
+
+    if (!data.get("message")?.trim()) {
+      status.textContent = "Please write a message first.";
+      return;
+    }
+
+    if (!form.dataset.endpoint) {
+      status.textContent = "Nothing was sent: PUBLIC_FEEDBACK_URL isn't set yet.";
+      return;
+    }
+
+    const label = button.querySelector("[data-label]")!;
+    button.disabled = true;
+    button.setAttribute("aria-busy", "true");
+    label.textContent = "Sending…";
+    status.textContent = "";
+    try {
+      // A URL-encoded body needs no CORS preflight, which Apps Script can't answer.
+      const response = await fetch(form.dataset.endpoint!, { method: "POST", body: data });
+      const result = await response.json();
+      if (!result.ok) throw new Error("rejected");
+      form.reset();
+      name!.required = false;
+      showSuccess(true);
+    } catch {
+      status.textContent = "That didn't send. Your text is still here, so please try again.";
+    } finally {
+      button.disabled = false;
+      button.removeAttribute("aria-busy");
+      label.textContent = "Send feedback";
+    }
+  });
+</script>
