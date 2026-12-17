@@ -1,6 +1,6 @@
 ---
 title: Claude (MCP)
-description: Let Claude Desktop read and manage your notes, calendar and boards through inkwell's built-in MCP server.
+description: Let Claude Desktop read and manage your notes, calendar and boards through inkwell's built-in MCP server, and install the skill that teaches it to write and organize well.
 group: Share
 order: 18
 related: [calendar, boards-and-tasks, settings]
@@ -19,6 +19,7 @@ On launch, release builds add an `inkwell` entry to Claude Desktop's config and 
 - Get information about the active vault.
 - List, read and search notes.
 - Create and update notes.
+- Move and rename notes inside the vault. Claude never overwrites an existing note when moving, and it can't delete notes. Links written as `[[Note name]]` aren't rewritten when a note moves, so Claude checks for them first.
 
 **Calendar**
 
@@ -29,6 +30,30 @@ On launch, release builds add an `inkwell` entry to Claude Desktop's config and 
 - List, create, rename and delete boards.
 - List, read, create, update and delete tasks. Updating a task can edit its fields, tick subtasks and move it between columns.
 - Comment on a task. Changes appear live in inkwell. See [Boards and tasks](/docs/boards-and-tasks/).
+
+## The inkwell-note skill
+
+The skill teaches Claude how to work with inkwell notes, not only which tools exist. With it installed, Claude:
+
+- **Writes notes the way inkwell renders them.** It uses `[[links]]` to notes that exist, and the `chart`, `table` and `tabs` blocks described in [Charts](/docs/charts/), [Tables](/docs/tables/) and [Writing](/docs/writing/).
+- **Organizes your vault safely.** It audits for loose notes, vague titles and duplicates, then proposes a plan and waits for your approval before moving anything.
+- **Runs common routines.** Meeting notes, a daily note, a weekly review, and turning a note's action items into [board tasks](/docs/boards-and-tasks/) or [calendar events](/docs/calendar/).
+- **Protects your notes.** It confirms which vault it is using, reads a note before changing it, keeps your wording, and asks before bulk edits.
+
+### Install it
+
+The skill is a folder in the inkwell repository. Download or clone the repository, then copy `skills/inkwell-note` into your Claude skills folder:
+
+```bash
+git clone https://github.com/coros-hq/inkwell.git
+cp -R inkwell/skills/inkwell-note ~/.claude/skills/
+```
+
+Start a new Claude Code session and ask for something like *"Organize my vault"* or *"Write up my meeting notes."*
+
+<Callout type="note" title="Without the skill">
+  inkwell also sends Claude a short set of rules whenever it connects: check the vault first, don't overwrite blindly, link notes, and use the chart, table and tabs blocks. So any MCP client gets the basics. The skill adds the fuller guidance for writing, organizing and routines.
+</Callout>
 
 <Callout type="note" title="Other MCP clients">
   A standalone `inkwell-mcp` binary is also available for other MCP clients.
