@@ -30,7 +30,7 @@ const arrow =
         <figure class="flex h-full flex-col justify-center gap-6">
           <blockquote data-message class="text-lg leading-relaxed font-light break-words whitespace-pre-line text-foreground">{q.message}</blockquote>
           <figcaption class="flex items-center justify-center gap-2">
-            <svg data-reddit viewBox="0 0 24 24" class="size-6 shrink-0" role="img" aria-label="Reddit">
+            <svg data-icon="reddit" viewBox="0 0 24 24" class="size-6 shrink-0" role="img" aria-label="Reddit">
               <circle cx="12" cy="12" r="12" fill="#ff4500" />
               <path d="M12 10.2l1-4.4 3.4.8" fill="none" stroke="#fff" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" />
               <g fill="#fff">
@@ -44,6 +44,9 @@ const arrow =
                 <circle cx="14.8" cy="13.9" r="1.3" />
               </g>
               <path d="M9.3 16.9q2.7 1.7 5.4 0" fill="none" stroke="#ff4500" stroke-width="0.9" stroke-linecap="round" />
+            </svg>
+            <svg data-icon="x" hidden viewBox="0 0 24 24" class="size-5 shrink-0 text-foreground" role="img" aria-label="X">
+              <path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
             </svg>
             <a data-name href={`https://www.reddit.com/user/${q.reddit}`} target="_blank" rel="noopener" class="font-semibold text-foreground no-underline hover:underline">u/{q.reddit}</a>
             <span data-role class="text-sm font-light text-muted-foreground"></span>
@@ -168,15 +171,27 @@ const arrow =
     build();
 
     return {
-      add(more: { message: string; name: string; role: string }[]) {
+      add(more: { message: string; name: string; role: string; source?: string }[]) {
         for (const entry of more) {
           const item = items[0].cloneNode(true) as HTMLElement;
           // textContent, never innerHTML: this is text typed by visitors.
           item.querySelector("[data-message]")!.textContent = entry.message;
-          item.querySelector("[data-reddit]")!.remove();
+          // The sheet's "source" column picks the icon; anything else is anonymous.
+          const source = String(entry.source ?? "").trim().toLowerCase();
+          const icons = item.querySelectorAll<SVGElement>("[data-icon]");
+          icons.forEach((icon) => icon.toggleAttribute("hidden", icon.dataset.icon !== source));
           const name = item.querySelector("[data-name]")!;
-          name.removeAttribute("href");
-          name.textContent = entry.name?.trim() || "anonymous";
+          const handle = (entry.name ?? "").trim().replace(/^(\/?u\/|@)/i, "");
+          if (handle && source === "reddit") {
+            name.setAttribute("href", `https://www.reddit.com/user/${encodeURIComponent(handle)}`);
+            name.textContent = `u/${handle}`;
+          } else if (handle && source === "x") {
+            name.setAttribute("href", `https://x.com/${encodeURIComponent(handle)}`);
+            name.textContent = `@${handle}`;
+          } else {
+            name.removeAttribute("href");
+            name.textContent = handle || "anonymous";
+          }
           item.querySelector("[data-role]")!.textContent = entry.role;
           items.push(item);
         }

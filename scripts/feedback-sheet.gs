@@ -52,12 +52,23 @@ function doPost(e) {
 /** The approved testimonials, newest first. This is public: return nothing private. */
 function doGet() {
   const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEET_NAME);
-  const rows = sheet ? sheet.getDataRange().getValues().slice(1) : [];
-  const testimonials = rows
-    .filter((row) => row[5] === 'yes' && row[6] === true)
+  const values = sheet ? sheet.getDataRange().getValues() : [[]];
+  // Columns are found by header, so the "source" column can sit anywhere.
+  const col = (header) => values[0].indexOf(header);
+  const [message, name, role, mayPublish, approved, source] =
+    ['message', 'name', 'role', 'may_publish', 'approved', 'source'].map(col);
+  const testimonials = values
+    .slice(1)
+    .filter((row) => row[mayPublish] === 'yes' && row[approved] === true)
     .reverse()
     .slice(0, MAX_SHOWN)
-    .map((row) => ({ message: String(row[1]), name: String(row[3]), role: String(row[4]) }));
+    .map((row) => ({
+      message: String(row[message]),
+      name: String(row[name]),
+      role: String(row[role]),
+      // "Reddit", "X", or blank/"None" for anonymous.
+      source: source < 0 ? '' : String(row[source]).trim().toLowerCase(),
+    }));
   return json({ testimonials: testimonials });
 }
 
