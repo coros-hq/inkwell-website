@@ -176,7 +176,7 @@ const arrow =
           item.querySelector("[data-reddit]")!.remove();
           const name = item.querySelector("[data-name]")!;
           name.removeAttribute("href");
-          name.textContent = entry.name;
+          name.textContent = entry.name?.trim() || "anonymous";
           item.querySelector("[data-role]")!.textContent = entry.role;
           items.push(item);
         }

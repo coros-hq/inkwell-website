@@ -42,14 +42,22 @@ The skill teaches Claude how to work with inkwell notes, not only which tools ex
 
 ### Install it
 
-The skill is a folder in the inkwell repository. Download or clone the repository, then copy `skills/inkwell-note` into your Claude skills folder:
+Pick the route that matches how you use Claude.
+
+**Claude Desktop** (the app inkwell's MCP server connects to):
+
+1. [Download inkwell-note.zip](/downloads/inkwell-note.zip).
+2. Open **Settings → Capabilities → Skills** and choose **Upload skill**, then select the zip.
+3. Turn the skill on. It applies to new conversations.
+
+**Claude Code:**
 
 ```bash
-git clone https://github.com/coros-hq/inkwell.git
-cp -R inkwell/skills/inkwell-note ~/.claude/skills/
+/plugin marketplace add coros-hq/inkwell
+/plugin install inkwell-note@inkwell
 ```
 
-Start a new Claude Code session and ask for something like *"Organize my vault"* or *"Write up my meeting notes."*
+Then start a new session and ask for something like *"Organize my vault"* or *"Write up my meeting notes."* Updates arrive through `/plugin marketplace update`.
 
 <Callout type="note" title="Without the skill">
   inkwell also sends Claude a short set of rules whenever it connects: check the vault first, don't overwrite blindly, link notes, and use the chart, table and tabs blocks. So any MCP client gets the basics. The skill adds the fuller guidance for writing, organizing and routines.
