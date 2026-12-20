@@ -171,15 +171,15 @@ const arrow =
     build();
 
     return {
-      add(more: { message: string; name: string; role: string; source?: string }[]) {
+      add(more: { message: string; name: string; role: string; source: string }[]) {
         for (const entry of more) {
           const item = items[0].cloneNode(true) as HTMLElement;
           // textContent, never innerHTML: this is text typed by visitors.
           item.querySelector("[data-message]")!.textContent = entry.message;
-          // The sheet's "source" column picks the icon; anything else is anonymous.
-          const source = String(entry.source ?? "").trim().toLowerCase();
-          const icons = item.querySelectorAll<SVGElement>("[data-icon]");
-          icons.forEach((icon) => icon.toggleAttribute("hidden", icon.dataset.icon !== source));
+          const source = (entry.source ?? "").trim().toLowerCase();
+          item.querySelectorAll<SVGElement>("[data-icon]").forEach((icon) => {
+            icon.toggleAttribute("hidden", icon.dataset.icon !== source);
+          });
           const name = item.querySelector("[data-name]")!;
           const handle = (entry.name ?? "").trim().replace(/^(\/?u\/|@)/i, "");
           if (handle && source === "reddit") {

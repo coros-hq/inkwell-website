@@ -11,7 +11,7 @@
  * After editing, deploy a new version or the old code keeps running.
  */
 const SHEET_NAME = 'Feedback';
-const HEADERS = ['received_at', 'message', 'email', 'name', 'role', 'may_publish', 'approved'];
+const HEADERS = ['received_at', 'message', 'email', 'name', 'role', 'may_publish', 'approved', 'source'];
 const MAX_SHOWN = 12;
 const MAX_NAME = 80;
 const MAX_MESSAGE = 4000;
